@@ -61,19 +61,28 @@ function saveSettings(settings: any) {
   }
 }
 
-// Gmail SMTP configuration
-const gmailUser = process.env.GMAIL_USER || "techanalyst41@gmail.com";
-const gmailPass = process.env.GMAIL_APP_PASSWORD || "ornw xtzn jsrj uvaa";
+// cPanel SMTP configuration
+const smtpHost = process.env.SMTP_HOST || "mail.ilearn-global.com";
+const smtpPort = parseInt(process.env.SMTP_PORT || "587", 10);
+const smtpUser = process.env.SMTP_USER || "registrations@ilearn-global.com";
+const smtpPass = process.env.SMTP_PASSWORD || "nEtQ[ZgRrZ8ZA3K9";
+const recipientEmail = process.env.NOTIFICATION_RECIPIENT || "it@ilearn-global.com";
 
 const transporter = nodemailer.createTransport({
-  service: "gmail",
+  host: smtpHost,
+  port: smtpPort,
+  secure: smtpPort === 465, // true for port 465, false for 587 or other ports
   auth: {
-    user: gmailUser,
-    pass: gmailPass,
+    user: smtpUser,
+    pass: smtpPass,
   },
-  connectionTimeout: 2500, // 2.5 seconds timeout
-  greetingTimeout: 2500,   // 2.5 seconds timeout
-  socketTimeout: 3000,     // 3 seconds socket timeout
+  tls: {
+    // cPanel servers might have local certificate mismatches, bypass verification to ensure delivery
+    rejectUnauthorized: false
+  },
+  connectionTimeout: 8000, // 8 seconds timeout
+  greetingTimeout: 8000,   // 8 seconds timeout
+  socketTimeout: 10000,     // 10 seconds socket timeout
 });
 
 // API endpoint to send emails
@@ -282,8 +291,8 @@ app.post("/api/send-email", async (req, res) => {
   let messageId = "";
   try {
     const mailOptions = {
-      from: `"iLearn Global Notifications" <${gmailUser}>`,
-      to: "techanalyst41@gmail.com",
+      from: `"iLearn Global Notifications" <${smtpUser}>`,
+      to: recipientEmail,
       replyTo: data.email || (newReferral ? newReferral.agentsEmail : undefined),
       subject: subject,
       html: htmlContent,
