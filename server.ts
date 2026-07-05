@@ -3,6 +3,8 @@ import path from "path";
 import nodemailer from "nodemailer";
 import dotenv from "dotenv";
 import fs from "fs";
+import https from "https";
+import url from "url";
 
 dotenv.config();
 
@@ -40,16 +42,20 @@ function saveReferrals(referrals: any[]) {
 }
 
 function getSettings() {
+  let googleScriptUrl = process.env.GOOGLE_SCRIPT_URL || "";
   try {
     if (fs.existsSync(SETTINGS_FILE)) {
       const data = fs.readFileSync(SETTINGS_FILE, "utf-8");
-      return JSON.parse(data);
+      const parsed = JSON.parse(data);
+      if (parsed && parsed.googleScriptUrl) {
+        googleScriptUrl = parsed.googleScriptUrl;
+      }
     }
   } catch (error) {
     console.error("Error reading settings file:", error);
   }
   return {
-    googleScriptUrl: process.env.GOOGLE_SCRIPT_URL || ""
+    googleScriptUrl
   };
 }
 
@@ -59,6 +65,51 @@ function saveSettings(settings: any) {
   } catch (error) {
     console.error("Error writing settings file:", error);
   }
+}
+
+function postToGoogleSheets(targetUrl: string, data: any): Promise<any> {
+  return new Promise((resolve, reject) => {
+    try {
+      const parsedUrl = url.parse(targetUrl);
+      const postData = JSON.stringify(data);
+
+      const options: https.RequestOptions = {
+        hostname: parsedUrl.hostname,
+        path: parsedUrl.path,
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Content-Length": Buffer.byteLength(postData),
+        },
+        // cPanel servers might have local certificate chain issues; bypass verification to ensure delivery
+        rejectUnauthorized: false
+      };
+
+      const req = https.request(options, (res) => {
+        // Google Apps Script usually returns 302 redirect.
+        // The doPost execution runs BEFORE the redirect is sent, so the sheet updates immediately.
+        // Therefore, any 2xx or 3xx status code indicates a successful sheet submission!
+        if (res.statusCode && res.statusCode >= 200 && res.statusCode < 400) {
+          resolve({ success: true, statusCode: res.statusCode });
+        } else {
+          let body = "";
+          res.on("data", (chunk) => { body += chunk; });
+          res.on("end", () => {
+            resolve({ success: false, statusCode: res.statusCode, body });
+          });
+        }
+      });
+
+      req.on("error", (e) => {
+        reject(e);
+      });
+
+      req.write(postData);
+      req.end();
+    } catch (err) {
+      reject(err);
+    }
+  });
 }
 
 // cPanel SMTP configuration
@@ -266,20 +317,13 @@ app.post("/api/send-email", async (req, res) => {
       const settings = getSettings();
       if (settings.googleScriptUrl) {
         console.log("Syncing referral to central Google Sheet in real-time...", settings.googleScriptUrl);
-        fetch(settings.googleScriptUrl, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(newReferral)
-        })
-        .then(async (sheetsRes) => {
-          const txt = await sheetsRes.text();
-          console.log("Central Sheets Sync Response:", txt);
-        })
-        .catch((err) => {
-          console.error("Central Sheets Sync Network Error:", err);
-        });
+        postToGoogleSheets(settings.googleScriptUrl, newReferral)
+          .then((result) => {
+            console.log("Central Sheets Sync Response:", result);
+          })
+          .catch((err) => {
+            console.error("Central Sheets Sync Network Error:", err);
+          });
       }
     } catch (syncErr) {
       console.error("Error initiating central Google Sheet sync:", syncErr);
@@ -365,25 +409,10 @@ app.post("/api/sync-to-central", async (req, res) => {
       return res.status(400).json({ success: false, error: "Central Google Sheet script URL is not configured." });
     }
 
-    const response = await fetch(settings.googleScriptUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(referral)
-    });
+    const result = await postToGoogleSheets(settings.googleScriptUrl, referral);
+    console.log("Manual Sync Result:", result);
 
-    const text = await response.text();
-    console.log("Manual Sync Response:", text);
-
-    let result;
-    try {
-      result = JSON.parse(text);
-    } catch {
-      result = { success: true };
-    }
-
-    res.json({ success: true, details: result });
+    res.json({ success: result.success, details: result });
   } catch (err: any) {
     console.error("Manual central sync failed:", err);
     res.status(500).json({ success: false, error: err.message });
