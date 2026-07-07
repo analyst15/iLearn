@@ -185,7 +185,7 @@ export default function Footer({ onNavigate }: FooterProps) {
               </div>
               <div className="flex items-center space-x-2">
                 <Phone className="h-4 w-4 text-indigo-400 shrink-0" />
-                <span className="text-zinc-300">(+254) 735 498975</span>
+                <span className="text-zinc-300">(+254) 756 696250</span>
               </div>
               <div className="flex items-center space-x-2">
                 <Mail className="h-4 w-4 text-indigo-400 shrink-0" />
