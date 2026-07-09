@@ -11,6 +11,7 @@ import Footer from './components/Footer';
 import AdminPortal from './components/AdminPortal';
 import RegisterPage from './components/RegisterPage';
 import AgentRegistration from './components/AgentRegistration';
+import NotFound from './components/NotFound';
 import { IlearnEvent, SessionBooking } from './types';
 import { COURSES, TESTIMONIALS, STATS, TRUST_PARTNERS, PARTNER_LOGOS } from './data';
 import { 
@@ -22,6 +23,7 @@ import {
 export default function App() {
   const [activeTab, setActiveTabState] = useState<string>(() => {
     const path = window.location.pathname.replace(/^\/|\/$/g, '').toLowerCase();
+    if (path === '' || path === 'home') return 'home';
     if (path === 'register') return 'register';
     if (path === 'agents') return 'agents';
     if (path === 'courses' || path === 'classes') return 'courses';
@@ -30,7 +32,7 @@ export default function App() {
     if (path === 'contact') return 'contact';
     if (path === 'admin') return 'admin';
     if (path === 'lms') return 'lms';
-    return 'home';
+    return '404';
   });
 
   const setActiveTab = (tab: string) => {
@@ -38,6 +40,8 @@ export default function App() {
     let pathName = '/';
     if (tab === 'courses') {
       pathName = '/classes';
+    } else if (tab === '404') {
+      pathName = '/404';
     } else if (tab !== 'home') {
       pathName = `/${tab}`;
     }
@@ -50,7 +54,9 @@ export default function App() {
   useEffect(() => {
     const handlePopState = () => {
       const path = window.location.pathname.replace(/^\/|\/$/g, '').toLowerCase();
-      if (path === 'register') {
+      if (path === '' || path === 'home') {
+        setActiveTabState('home');
+      } else if (path === 'register') {
         setActiveTabState('register');
       } else if (path === 'agents') {
         setActiveTabState('agents');
@@ -67,7 +73,7 @@ export default function App() {
       } else if (path === 'lms') {
         setActiveTabState('lms');
       } else {
-        setActiveTabState('home');
+        setActiveTabState('404');
       }
     };
     window.addEventListener('popstate', handlePopState);
@@ -562,6 +568,20 @@ export default function App() {
               className="pt-14 sm:pt-16 lg:pt-20"
             >
               <AgentRegistration />
+            </motion.div>
+          )}
+
+          {/* TAB: 404 NOT FOUND */}
+          {activeTab === '404' && (
+            <motion.div
+              key="notfound-view"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="pt-14 sm:pt-16 lg:pt-20"
+            >
+              <NotFound onNavigate={handleQuickNavigate} />
             </motion.div>
           )}
 
