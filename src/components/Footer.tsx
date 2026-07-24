@@ -45,10 +45,10 @@ export default function Footer({ onNavigate }: FooterProps) {
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         {/* Main Footer Grid */}
-        <div id="footer-main-grid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-zinc-800">
+        <div id="footer-main-grid" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-12 gap-8 pb-12 border-b border-zinc-800">
           
-          {/* Column 1: Brand & Socials (Col Span 3) */}
-          <div className="lg:col-span-3 space-y-4">
+          {/* Column 1: Brand & Socials */}
+          <div className="xl:col-span-2 sm:col-span-2 lg:col-span-1 space-y-4">
             <div className="flex items-center space-x-2.5 cursor-pointer" onClick={() => handleNavClick('home')}>
               <img 
                 src="https://firebasestorage.googleapis.com/v0/b/ilearn-cc226.firebasestorage.app/o/navbar%2FLogo%202.png?alt=media&token=ca1019a4-b5e9-4258-9982-cec096de3cb8"
@@ -103,8 +103,8 @@ export default function Footer({ onNavigate }: FooterProps) {
             </div>
           </div>
 
-          {/* Column 2: Quick Links (Col Span 2) */}
-          <div className="lg:col-span-2 space-y-4">
+          {/* Column 2: Quick Links */}
+          <div className="xl:col-span-2 sm:col-span-1 lg:col-span-1 space-y-4">
             <h4 className="text-white font-bold font-display tracking-widest uppercase text-xs">
               Quick Links
             </h4>
@@ -121,10 +121,10 @@ export default function Footer({ onNavigate }: FooterProps) {
             </div>
           </div>
 
-          {/* Column 3: Nairobi Office (Col Span 3) */}
-          <div className="lg:col-span-3 space-y-4">
+          {/* Column 3: Head Office (Westlands) */}
+          <div className="xl:col-span-2 sm:col-span-1 lg:col-span-1 space-y-4">
             <h4 className="text-white font-bold font-display tracking-widest uppercase text-xs">
-              Nairobi Office
+              Head Office
             </h4>
             <div className="space-y-3">
               <div className="flex items-start space-x-2">
@@ -146,8 +146,33 @@ export default function Footer({ onNavigate }: FooterProps) {
             </div>
           </div>
 
-          {/* Column 4: Eldoret Office (Col Span 2) */}
-          <div className="lg:col-span-2 space-y-4">
+          {/* Column 4: Eastleigh Office */}
+          <div className="xl:col-span-2 sm:col-span-1 lg:col-span-1 space-y-4">
+            <h4 className="text-white font-bold font-display tracking-widest uppercase text-xs">
+              Eastleigh Office
+            </h4>
+            <div className="space-y-3">
+              <div className="flex items-start space-x-2">
+                <MapPin className="h-4 w-4 text-indigo-400 shrink-0 mt-0.5" />
+                <span className="leading-relaxed text-zinc-300">
+                  BBS Mall, 1st Floor, Opposite Taaj Money Transfer, Eastleigh, Nairobi.
+                </span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Phone className="h-4 w-4 text-indigo-400 shrink-0" />
+                <span className="text-zinc-300">(+254) 101 353731</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Mail className="h-4 w-4 text-indigo-400 shrink-0" />
+                <a href="mailto:eastleigh@ilearn-global.com" className="text-zinc-300 hover:text-white transition-colors">
+                  eastleigh@ilearn-global.com
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Column 5: Eldoret Office */}
+          <div className="xl:col-span-2 sm:col-span-1 lg:col-span-1 space-y-4">
             <h4 className="text-white font-bold font-display tracking-widest uppercase text-xs">
               Eldoret Office
             </h4>
@@ -171,8 +196,8 @@ export default function Footer({ onNavigate }: FooterProps) {
             </div>
           </div>
 
-          {/* Column 5: Kapsabet Office (Col Span 2) */}
-          <div className="lg:col-span-2 space-y-4">
+          {/* Column 6: Kapsabet Office */}
+          <div className="xl:col-span-2 sm:col-span-1 lg:col-span-1 space-y-4">
             <h4 className="text-white font-bold font-display tracking-widest uppercase text-xs">
               Kapsabet Office
             </h4>
