@@ -27,6 +27,7 @@ export default function Footer({ onNavigate }: FooterProps) {
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About Us' },
     { id: 'courses', label: 'Classes' },
+    { id: 'toefl', label: 'TOEFL Centre' },
     { id: 'events', label: 'Events' },
     { id: 'contact', label: 'Contact Us' },
     { id: 'agents', label: 'Agent Partners' },
