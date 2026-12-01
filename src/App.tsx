@@ -11,6 +11,7 @@ import Footer from './components/Footer';
 import AdminPortal from './components/AdminPortal';
 import RegisterPage from './components/RegisterPage';
 import AgentRegistration from './components/AgentRegistration';
+import ToeflPage from './components/ToeflPage';
 import NotFound from './components/NotFound';
 import { IlearnEvent, SessionBooking } from './types';
 import { COURSES, TESTIMONIALS, STATS, TRUST_PARTNERS, PARTNER_LOGOS } from './data';
@@ -30,6 +31,7 @@ export default function App() {
     if (path === 'events') return 'events';
     if (path === 'about') return 'about';
     if (path === 'contact') return 'contact';
+    if (path === 'toefl') return 'toefl';
     if (path === 'admin') return 'admin';
     if (path === 'lms') return 'lms';
     return '404';
@@ -68,6 +70,8 @@ export default function App() {
         setActiveTabState('about');
       } else if (path === 'contact') {
         setActiveTabState('contact');
+      } else if (path === 'toefl') {
+        setActiveTabState('toefl');
       } else if (path === 'admin') {
         setActiveTabState('admin');
       } else if (path === 'lms') {
@@ -254,10 +258,10 @@ export default function App() {
                         </p>
                       </div>
                       <button 
-                        onClick={() => handleQuickNavigate('contact')}
+                        onClick={() => handleQuickNavigate('toefl')}
                         className="text-xs font-bold text-indigo-600 hover:text-indigo-700 flex items-center mt-3 cursor-pointer group"
                       >
-                        <span>Book TOEFL Exam Session</span>
+                        <span>Explore TOEFL Centre &amp; Booking</span>
                         <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
                       </button>
                     </div>
@@ -568,6 +572,23 @@ export default function App() {
               className="pt-14 sm:pt-16 lg:pt-20"
             >
               <AgentRegistration />
+            </motion.div>
+          )}
+
+          {/* TAB: TOEFL PAGE (/toefl) */}
+          {activeTab === 'toefl' && (
+            <motion.div
+              key="toefl-view"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="pt-14 sm:pt-16 lg:pt-20"
+            >
+              <ToeflPage
+                onNavigate={handleQuickNavigate}
+                onAddBooking={handleAddBooking}
+              />
             </motion.div>
           )}
 
