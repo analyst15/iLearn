@@ -38,7 +38,7 @@ interface SectionDetail {
   number: string;
   title: string;
   duration: string;
-  questions: string;
+  items: string;
   scale: string;
   summary: string;
   tasks: string[];
@@ -51,15 +51,15 @@ const TOEFL_SECTIONS: SectionDetail[] = [
     id: 'reading',
     number: '01',
     title: 'Reading',
-    duration: '35 min',
-    questions: '20 questions',
+    duration: '30 min',
+    items: 'up to 50 items',
     scale: '0–30 pts',
     summary:
       'Evaluate your ability to read and understand university-level academic texts across natural sciences, humanities, and social sciences.',
     tasks: [
-      '2 academic passages (~700 words each) with 10 questions per passage',
-      'Factual, negative factual, inference, and rhetorical purpose items',
-      'Sentence insertion and 3-point prose summary synthesis tasks',
+      'Complete the Words',
+      'Read in Daily Life (everyday notices/texts)',
+      'Short Academic Passages (e.g., first-year university topics)',
     ],
     coachingFocus:
       'Timed skimming frameworks, academic vocabulary in context, and elimination patterns for inference traps.',
@@ -69,15 +69,16 @@ const TOEFL_SECTIONS: SectionDetail[] = [
     id: 'listening',
     number: '02',
     title: 'Listening',
-    duration: '36 min',
-    questions: '28 questions',
+    duration: '29 min',
+    items: 'up to 47 items',
     scale: '0–30 pts',
     summary:
       'Measure comprehension of university lectures and everyday campus conversations in realistic academic settings.',
     tasks: [
-      '3 academic lectures (3–5 minutes each, 6 questions per lecture)',
-      '2 campus conversations (3 minutes each, 5 questions per conversation)',
-      'Gist-content, speaker attitude, function, and connecting-content items',
+      'Listen and Choose a Response (single-exchange dialogue)',
+      'Listen to a Conversation',
+      'Listen to an Announcement',
+      'Listen to an Academic Talk',
     ],
     coachingFocus:
       'Structured shorthand note-taking, tracking speaker transitions, and identifying implied stance.',
@@ -87,15 +88,14 @@ const TOEFL_SECTIONS: SectionDetail[] = [
     id: 'speaking',
     number: '03',
     title: 'Speaking',
-    duration: '16 min',
-    questions: '4 tasks',
+    duration: '8 min',
+    items: '11 items',
     scale: '0–30 pts',
     summary:
       'Demonstrate clear, well-organized spoken English in response to independent prompts and integrated reading-listening materials.',
     tasks: [
-      'Task 1 (Independent): Express and defend a personal viewpoint (15s prep / 45s response)',
-      'Task 2 (Integrated Campus): Summarize a campus announcement and student opinion',
-      'Tasks 3 & 4 (Integrated Academic): Explain a concept or lecture with examples',
+      'Listen and Repeat',
+      'Take an Interview',
     ],
     coachingFocus:
       'Live microphone drills in our test labs, pacing templates under strict 45–60s clocks, and pronunciation clarity.',
@@ -105,15 +105,15 @@ const TOEFL_SECTIONS: SectionDetail[] = [
     id: 'writing',
     number: '04',
     title: 'Writing',
-    duration: '29 min',
-    questions: '2 tasks',
+    duration: '23 min',
+    items: '12 items',
     scale: '0–30 pts',
     summary:
       'Present structured academic arguments cleanly in a timed digital environment without external spelling aids.',
     tasks: [
-      'Integrated Writing (20 min): Synthesize points from a short passage and contrasting lecture',
-      'Writing for an Academic Discussion (10 min): Contribute an original, well-supported post to a seminar thread',
-      'Graded on coherence, source accuracy, lexical range, and grammatical control',
+      'Build a Sentence',
+      'Write an Email',
+      'Write for an Academic Discussion (the only task retained from the pre-2026 test)',
     ],
     coachingFocus:
       'Line-by-line tutor feedback on mock essays, transition fluency, and rapid 10-minute discussion outlining.',
@@ -485,7 +485,7 @@ export default function ToeflPage({ onNavigate, onAddBooking }: ToeflPageProps) 
                     <div className="flex items-center gap-3 text-xs font-mono text-slate-600 tabular-nums">
                       <span>{activeSection.duration}</span>
                       <span aria-hidden="true">·</span>
-                      <span>{activeSection.questions}</span>
+                      <span>{activeSection.items}</span>
                       <span aria-hidden="true">·</span>
                       <span className="font-semibold text-indigo-600">{activeSection.scale}</span>
                     </div>
